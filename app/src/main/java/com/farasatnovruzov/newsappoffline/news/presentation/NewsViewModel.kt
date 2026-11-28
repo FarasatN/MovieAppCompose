@@ -12,6 +12,7 @@ import com.farasatnovruzov.newsappoffline.core.domain.NewsResult
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 class NewsViewModel(
     private val newsRepository: NewsRepository
@@ -127,7 +128,7 @@ class NewsViewModel(
         }
 
         searchJob = viewModelScope.launch {
-            delay(SEARCH_DEBOUNCE_MS) // Debounce: hər hərfdə sorğu göndərmirik
+            delay(SEARCH_DEBOUNCE_MS.milliseconds) // Debounce: hər hərfdə sorğu göndərmirik
             performSearch(query)
         }
     }
